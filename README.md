@@ -1,15 +1,30 @@
-# Portfolio
+# Kwok Yew Weng – portfolio
 
-Static site for GitHub Pages: no build step, no dependencies.
+My personal site: https://kywleon.github.io
 
-- `index.html`: all the text. English and Chinese sit next to each other as `<span lang="en">` and `<span lang="zh-Hans">`; change both.
-- `assets/style.css`: colours, layout and motion. `assets/main.js`: language button, slide-in effect, mini auction.
-- `assets/logos/`: tech logos from Devicon and Simple Icons. To add one, drop in an SVG and copy a `<li class="tile">` line.
-- After changing `style.css` or `main.js`, change the `?v=` number next to it in `index.html`. Otherwise browsers may keep using the old file.
-- Add `?lang=zh` or `?lang=en` to a link to open it in that language.
+Built with React, TypeScript and Vite, with plain CSS. English and Chinese.
 
-Preview locally, then open http://localhost:4321:
+## Run it
 
 ```bash
-python3 -m http.server 4321
+npm install
+npm run dev
 ```
+
+Then open http://localhost:4321.
+
+## Where things are
+
+- `src/content/`: jobs, projects and tech stack. Each text has an `en` and a `zh` version; change both.
+- `src/components/`: one file per section. The hero, story and contact texts are in their own components.
+- `src/components/Reveal.tsx`: the slide-in effect. `src/components/Auction.tsx`: the mini auction.
+- `src/i18n.tsx`: the language switch. Add `?lang=zh` or `?lang=en` to a link to open it in that language.
+- `public/logos/`: tech logos from [Devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org). To add one, drop in an SVG and add a line to `src/content/stack.ts`.
+
+## Publish
+
+```bash
+npm run build
+```
+
+This type-checks the code and writes the finished site to `docs/`, including the page's HTML, so the text shows before any JavaScript runs. Commit `docs/` with your change and push to `main`; GitHub Pages serves that folder.
