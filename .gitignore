@@ -1,0 +1,3 @@
+# Resumes hold a phone number: never publish them.
+*.pdf
+*:Zone.Identifier
